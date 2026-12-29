@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Free logoless scenepacks. NBA + NFL clips for edits.">
 <meta name="twitter:image" content="https://shiftylogoless.github.io/og.jpg">
 
-<meta name="description" content="Free logoless scenepacks for edits."><meta name="claude:search" content="ShiftyLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs, search and filter by NBA, NFL or College, save favorites, and tap Download to open a pack in MEGA. Has a locked packs tab and a request form. Dark navy and electric blue with a lightning logo.">
+<meta name="description" content="Free logoless scenepacks for edits."><meta name="claude:search" content="ShiftyLogoless is a scenepack download hub for sports editors. Browse cover-art cards of clip packs, search and filter by NBA, NFL or College, save favorites, and tap Download to open a pack in MEGA. Has a request form and a way to send in a pack. Dark navy and electric blue with a lightning logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
 <header>
   <div class="wrap">
     <div class="top1"><img class="logo" src="logo-sm.jpg" alt="ShiftyLogoless logo"><h1>SHIFTYLOGOLESS</h1></div>
-    <nav class="tabs"><a href="#packs" data-t="packs" class="on">Scenepacks</a><a href="#locked" data-t="locked">🔒 Locked</a><a href="#requests" data-t="requests">Requests</a></nav>
+    <nav class="tabs"><a href="#packs" data-t="packs" class="on">Scenepacks</a><a href="#requests" data-t="requests">Requests</a></nav>
   </div>
 </header>
 
@@ -153,8 +153,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <h2 class="sh"><i>★</i> SCENEPACKS</h2>
   <div class="ptools"><p class="lead">Browse every pack. All free, all 4K, all straight to MEGA.</p><input id="q" type="search" placeholder="Search player or team…" aria-label="Search packs"><div class="row3"><div class="chips" id="chips" role="toolbar" aria-label="Filter"></div><div class="chips" id="sortc" role="toolbar" aria-label="Sort"><button class="chip" data-s="new" aria-pressed="true">Newest</button><button class="chip" data-s="top" aria-pressed="false">Most downloaded</button></div></div></div>
     <div class="recent" id="recent" hidden><h4>Recently viewed</h4><div class="rrow" id="rrow"></div></div>
-    <section id="limsec" hidden><h3 class="subh lim">🔒 LOCKED SCENEPACKS <small>Comment “CODE” to get it</small></h3><form class="master" id="masterf"><div class="mtop"><b>🔑 THIS WEEK'S CODE</b><span>New code every Monday</span></div><div class="mstep"><i>1</i>Follow us</div><div class="folrow" id="folrow"></div><div class="mstep"><i>2</i>Comment “CODE” on our TikTok or Insta to get it</div><div class="mrow"><input inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Enter code" aria-label="This week's code"><button type="submit">Unlock all</button></div><p class="mmsg" aria-live="polite"></p></form><div class="grid" id="limgrid"></div><h3 class="subh">FREE SCENEPACKS <small>Open to everyone</small></h3></section><a class="lockban" href="#locked"><b>🔒 LOCKED PACKS</b><span>Unlock them all with this week's code →</span></a><section id="soonsec" hidden><h3 class="subh soonh">⏳ COMING SOON <small>Dropping next</small></h3><div id="soonrow"></div></section><div class="grid" id="grid"></div>
-  <p class="empty" id="nolock" hidden>No locked packs right now. Check back soon.</p>
+    <section id="soonsec" hidden><h3 class="subh soonh">⏳ COMING SOON <small>Dropping next</small></h3><div id="soonrow"></div></section><div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No packs match that.</p>
   <div class="pager" id="pager"></div>
 </main>
@@ -334,7 +333,7 @@ if(S.youtube)L.push(["yt","YouTube","https://www.youtube.com/@"+S.youtube,S.yout
 if(S.discord)L.push(["dc","Discord",S.discord,""]);
 if(L.length){const x=document.getElementById("socials");x.hidden=false;
 x.innerHTML='<span class="lbl">Follow for new drops</span>'+L.map(l=>`<a class="${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[1]} <small>${l[3]?"@"+l[3]:"Join the server"}</small></a>`).join("");
-document.getElementById("folrow").innerHTML=L.filter(l=>l[0]==="ig"||l[0]==="tt").map(l=>`<a class="ttfollow ${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join("")}
+}
 if(!S.instagram){document.querySelector("#reqForm .send").textContent="Copy request";document.querySelector("#sendForm .send").textContent="Copy pack info"}}
 </script>
 <script>
@@ -458,7 +457,7 @@ $("packs").addEventListener("click",e=>{const a=e.target.closest("a.dl[data-id]"
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqForm input,#reqForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 // ===== Tabs (slides) =====
-{const views=["packs","locked","requests","vote"];
+{const views=["packs","requests","vote"];
 const show=()=>{let v=(location.hash||"#packs").slice(1);if(v==="request")v="requests";const pk=v.startsWith("p-")?v.slice(2):null;if(!views.includes(v))v="packs";if(pk)setTimeout(()=>window.__openPack?.(pk),60);
   document.body.dataset.v=v;document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===v));};
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();}
@@ -888,7 +887,6 @@ T.addEventListener("scroll",vm,{passive:true});$("vl").onclick=()=>step(-1);$("v
 addEventListener("keydown",e=>{if(V.hidden)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);if(e.key==="Escape")shut()});}
 </script>
 <style>
-#nolock{display:none}body[data-v=locked] #nolock:not([hidden]){display:block}
 .empty{padding:44px 16px;border:2px dashed var(--line);border-radius:18px;font:400 24px/1.2 Anton,sans-serif;color:var(--ink)}
 .hero h2 span{text-shadow:none}
 .socials a.dc{background:#5865f2}
@@ -897,7 +895,7 @@ addEventListener("keydown",e=>{if(V.hidden)return;if(e.key==="ArrowLeft")step(-1
 .socials a.ig,.ttfollow.ig{background:linear-gradient(90deg,#ff8a1f,#e1306c 50%,#9b3dff)!important}
 body.nolocks .lockban{display:none!important}
 </style>
-<script>if(!(window.__packs||[]).some(p=>p.lock)){document.getElementById("nolock").hidden=false;document.body.classList.add("nolocks")}
+<script>
 if(!(window.__packs||[]).length)document.getElementById("pager").style.display="none";</script>
 </body>
 </html>
