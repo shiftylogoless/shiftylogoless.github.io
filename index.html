@@ -76,7 +76,7 @@ h1{font:400 clamp(26px,6vw,40px)/1 Anton,Impact,sans-serif;margin:0;letter-spaci
   <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="ring"><span class="r1"></span><span class="r2"></span><img src="logo.jpg" alt="ShiftyLogoless cover"></div>
-    <h2>FREE LOGOLESS <span>SCENEPACKS</span></h2>
+    <h2>SHIFTYLOGOLESS <span>SCENEPACKS</span></h2>
     <p>Clean NBA + NFL clips for your edits. Tap download and it opens straight in MEGA.</p>
     <div class="stats"><div><b id="stPacks">0</b><small>Packs</small></div><div><b id="stDl">0</b><small>Downloads</small></div><a class="latest" id="stLatest" href="#packs"><b id="stLast">Soon</b><small>Latest drop</small></a><div><b id="stViews">0</b><small>Scp views</small></div><div><b>4K</b><small>Upscaled</small></div><div><b>$0</b><small>Always free</small></div></div>
     <p class="use">By <b>soco.ae</b> · Free to use · Tag <b>@shiftylogolessclips</b> (IG) &amp; <b>@shiftylogoless.clips</b> (TikTok) in your edit</p>
@@ -325,14 +325,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 
 <script>
 // ===== YOUR SOCIALS: type the @ names (no @), and the full Discord invite link. Blank = hidden =====
-window.SOCIAL={instagram:"shiftylogolessclips",tiktok:"shiftylogoless.clips",discord:"https://discord.gg/dN36w7QMqV"};
+window.SOCIAL={instagram:"shiftylogolessclips",tiktok:"shiftylogoless.clips",youtube:"socoaep",discord:"https://discord.gg/dN36w7QMqV"};
 {const S=window.SOCIAL,L=[];
 if(S.instagram)L.push(["ig","Instagram","https://www.instagram.com/"+S.instagram,S.instagram]);
 if(S.tiktok)L.push(["tt","TikTok","https://www.tiktok.com/@"+S.tiktok,S.tiktok]);
+if(S.youtube)L.push(["yt","YouTube","https://www.youtube.com/@"+S.youtube,S.youtube]);
 if(S.discord)L.push(["dc","Discord",S.discord,""]);
 if(L.length){const x=document.getElementById("socials");x.hidden=false;
 x.innerHTML='<span class="lbl">Follow for new drops</span>'+L.map(l=>`<a class="${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[1]} <small>${l[3]?"@"+l[3]:"Join the server"}</small></a>`).join("");
-document.getElementById("folrow").innerHTML=L.filter(l=>l[0]!=="dc").map(l=>`<a class="ttfollow ${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join("")}
+document.getElementById("folrow").innerHTML=L.filter(l=>l[0]==="ig"||l[0]==="tt").map(l=>`<a class="ttfollow ${l[0]}" href="${l[2]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join("")}
 if(!S.instagram){document.querySelector("#reqForm .send").textContent="Copy request";document.querySelector("#sendForm .send").textContent="Copy pack info"}}
 </script>
 <script>
@@ -349,8 +350,8 @@ const packs=[
 // Copy this line for each new pack (remove the // in front):
 // {name:"Team Player",len:"5:00",img:"covers/player.jpg",big:"Player",sub:"Team",cat:"NBA",q:"4K",c:["#0a2a6b","#1f8bff"],desc:"What's in the pack.",link:"https://mega.nz/...",added:"2026-12-29"},
 // scenes: photo sheets shown after the cover, smallest time first. t = the times on that sheet
-{name:"Celtics Paul George",img:"covers/george.jpg",big:"George",sub:"Celtics",cat:"NBA",q:"4K",c:["#007a33","#000000"],desc:"Paul George with the Celtics, 2026-27. 4K upscale with Topaz. Made by Draco and Soco, upscaled by Soco.",link:"https://mega.nz/file/3xhSnBoa#RTo8rhcPxw-zU83IFGiQH1tCHrXX3SC3EtymBJl_LCg",added:"2026-12-29",scenes:[{img:"scenes/george-1.jpg",t:"0:11 – 5:39"}]},
-{name:"Wolves LaMelo Ball",img:"covers/lamelo.jpg",big:"LaMelo",sub:"Wolves",cat:"NBA",q:"4K",c:["#0c2340","#78be20"],desc:"LaMelo Ball with the Timberwolves, 2026-27. 4K upscale with Topaz. Made by Soco, upscaled by Bagelonae.",link:"https://mega.nz/file/C4gxSLib#RuSSSD9icRTiv3aKFWzV5M-AYBwMBEZB5pVP7enj0Pk",added:"2026-12-29",scenes:[{img:"scenes/lamelo-1.jpg",t:"0:27 – 5:30"},{img:"scenes/lamelo-2.jpg",t:"5:44 – 10:18"},{img:"scenes/lamelo-3.jpg",t:"11:01 – 17:30"}]},
+{name:"Celtics Paul George",by:"Draco & Soco",img:"covers/george.jpg",big:"George",sub:"Celtics",cat:"NBA",q:"4K",c:["#007a33","#000000"],desc:"Paul George with the Celtics, 2026-27. 4K upscale with Topaz. Made by Draco and Soco, upscaled by Soco.",link:"https://mega.nz/file/3xhSnBoa#RTo8rhcPxw-zU83IFGiQH1tCHrXX3SC3EtymBJl_LCg",added:"2026-12-29",scenes:[{img:"scenes/george-1.jpg",t:"0:11 – 5:39"}]},
+{name:"Wolves LaMelo Ball",by:"Soco",img:"covers/lamelo.jpg",big:"LaMelo",sub:"Wolves",cat:"NBA",q:"4K",c:["#0c2340","#78be20"],desc:"LaMelo Ball with the Timberwolves, 2026-27. 4K upscale with Topaz. Made by Soco, upscaled by Bagelonae.",link:"https://mega.nz/file/C4gxSLib#RuSSSD9icRTiv3aKFWzV5M-AYBwMBEZB5pVP7enj0Pk",added:"2026-12-29",scenes:[{img:"scenes/lamelo-1.jpg",t:"0:27 – 5:30"},{img:"scenes/lamelo-2.jpg",t:"5:44 – 10:18"},{img:"scenes/lamelo-3.jpg",t:"11:01 – 17:30"}]},
 ];
 // ==========================
 
@@ -407,6 +408,7 @@ function draw(){
       <div class="by">ShiftyLogoless${p.sub?" · "+esc(p.sub):""}</div>
     </div>`}
     <h3>${esc(p.name)}</h3>
+    ${p.by?`<div class="mby">Made by <b>${esc(p.by)}</b></div>`:""}
     <div class="pills"><span>${esc(p.cat)}</span>${p.len?`<span class="lenp">⏱ ${esc(p.len)}</span>`:""}${p.parts&&p.parts.length>1?`<span class="lenp">${p.parts.length} parts</span>`:""}</div>
     <div class="dls">${okLink(p.link)||p.lock?`↓ <b>${fmtN(counts[pid(p)]||0)}</b> downloads`:(p.wip?"Fixing the download":"Not out yet")}</div>
     ${okLink(p.link)
@@ -850,6 +852,8 @@ addEventListener("keydown",e=>{if(V.hidden)return;if(e.key==="ArrowLeft")step(-1
 .empty{padding:44px 16px;border:2px dashed var(--line);border-radius:18px;font:400 24px/1.2 Anton,sans-serif;color:var(--ink)}
 .hero h2 span{text-shadow:none}
 .socials a.dc{background:#5865f2}
+.socials a.yt{background:#d90000}
+.mby{margin:-3px 6px 0;font-size:12px;line-height:1.3;color:var(--mute)}.mby b{color:var(--acc)}
 .socials a.ig,.ttfollow.ig{background:linear-gradient(90deg,#ff8a1f,#e1306c 50%,#9b3dff)!important}
 body.nolocks .lockban{display:none!important}
 </style>
