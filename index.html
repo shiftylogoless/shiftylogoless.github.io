@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
   <div class="wrap">
     <div>
       <h2>REQUEST <span>OR SEND</span></h2>
-      <div class="rtabs" role="tablist"><button type="button" class="on" data-m="req">Request a player</button><button type="button" data-m="send">Send a pack</button></div>
+      <div class="rtabs" role="tablist"><button type="button" class="on" data-m="req">Request a player</button><button type="button" data-m="send">Send a scp</button></div>
       <p id="rIntro">Want a pack that's not here? Drop the player and it goes on the list.</p>
       <form id="reqForm">
         <input type="hidden" name="form-name" value="request"><p hidden><label>Skip <input name="bot-field"></label></p>
@@ -219,12 +219,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
         <button class="send" id="rSend" type="submit">Send request on Instagram</button>
       </form>
       <form id="sendForm" class="sub" hidden>
-        <label>MEGA link<input id="sLink" required maxlength="200" inputmode="url" placeholder="https://mega.nz/folder/…" autocomplete="off"></label>
-        <label>Athlete<input id="sName" required maxlength="60" placeholder="e.g. Jahmyr Gibbs" autocomplete="off"></label>
-        <label>Sport<select id="sSport"><option>NFL</option><option>NBA</option><option>College</option><option>Other</option></select></label>
+        <label>Player<input id="sName" required maxlength="60" placeholder="e.g. Celtics Paul George" autocomplete="off"></label>
+        <div class="pick"><b>Cover</b><div class="thumbs" id="cThumb"></div><label class="addp" id="cAdd"><span>+ Add cover</span><input type="file" id="sCover" accept="image/*"></label></div>
+        <div class="pick"><b>Scenes <small id="scCount">up to 10 pictures, smallest time first</small></b><div class="thumbs" id="sThumb"></div><label class="addp" id="sAdd"><span>+ Add scenes</span><input type="file" id="sScenes" accept="image/*" multiple></label></div>
+        <label>MEGA link<input id="sLink" required maxlength="200" inputmode="url" placeholder="https://mega.nz/file/…" autocomplete="off"></label>
+        <label>Sport<select id="sSport"><option>NBA</option><option>NFL</option><option>College</option><option>Other</option></select></label>
         <label>Your @ (optional)<input id="sUser" maxlength="40" placeholder="@yourname"></label>
-        <p class="snote">Have a cover? Send the picture in the same DM after you paste.</p>
-        <button class="send" type="submit">Send pack on Instagram</button>
+        <button class="send" type="submit">Send scp to Shifty</button>
       </form>
     </div>
     <div class="top">
@@ -730,6 +731,11 @@ body[data-v=locked] #packs{padding-top:26px}body[data-v=locked] #limsec .subh.li
 .lockban{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border-radius:16px;border:1.5px solid #3fccff66;background:linear-gradient(90deg,#001f2a,#090f1f);text-decoration:none;box-shadow:0 0 24px #3fccff1a}
 .lockban b{font:400 20px/1 Anton,sans-serif;color:#3fccff;letter-spacing:.5px}.lockban span{font:800 13px/1.2 Inter,sans-serif;color:#fff}
 </style>
+<div id="sendSheet" hidden><div class="ss" role="dialog" aria-modal="true" aria-label="Send your scp"><h4>LAST STEP: SEND IT TO SHIFTY</h4>
+<pre id="shMsg"></pre><div class="shr"><span id="shCopied" role="status"></span><button type="button" id="shCopy">Copy</button></div>
+<p><b>1.</b> Open the DM and paste the message.</p><a id="shOpen" target="_blank" rel="noopener">Open Shifty's Instagram DM ↗</a>
+<div id="shPicStep"><p><b>2.</b> In the same DM, tap the photo button and send your <span id="shN"></span>.</p><div id="shPics"></div><button type="button" id="shShare">Or share the pictures from here</button></div>
+<div class="shb"><button type="button" id="shX">Go back</button><button type="button" id="shDone">I sent it</button></div></div></div>
 <style>/* SENDIG_V1 */
 .req form[hidden]{display:none!important}
 .rtabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:0 0 14px}
@@ -740,17 +746,51 @@ body[data-v=locked] #packs{padding-top:26px}body[data-v=locked] #limsec .subh.li
 <script>
 {const $=i=>document.getElementById(i),R=$("reqForm"),S=$("sendForm"),I=$("rIntro");
 const toast=m=>{const el=$("toast");if(!el)return;el.textContent=m;el.classList.add("on");clearTimeout(window.__tt3);window.__tt3=setTimeout(()=>el.classList.remove("on"),2600)};
-const T={req:"Want a pack that's not here? Drop the player and it goes on the list.",send:"Made a logoless pack? Send the MEGA link and the player. We check every pack before it goes on the site."};
+const T={req:"Want a pack that's not here? Drop the player and it goes on the list.",send:"Made a logoless scp? Add the player, cover, scenes and MEGA link. We check every one before it goes on the site."};
 document.querySelectorAll(".req .rtabs button").forEach(b=>b.onclick=()=>{const m=b.dataset.m;document.querySelectorAll(".req .rtabs button").forEach(x=>x.classList.toggle("on",x===b));R.hidden=m!=="req";S.hidden=m!=="send";I.textContent=T[m]});
 const isMega=u=>/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(u.trim());
+let cover=null,scenes=[];const urls=new Map(),url=f=>{if(!urls.has(f))urls.set(f,URL.createObjectURL(f));return urls.get(f)};
+const thumb=(f,name,rm)=>{const d=document.createElement("div"),m=new Image(),b=document.createElement("button");m.src=url(f);m.alt=name;b.type="button";b.textContent="✕";b.setAttribute("aria-label","Remove "+name);b.onclick=()=>{URL.revokeObjectURL(urls.get(f));urls.delete(f);rm();paint()};d.append(m,b);return d};
+const paint=()=>{$("cThumb").replaceChildren(...(cover?[thumb(cover,"cover",()=>cover=null)]:[]));$("cAdd").firstElementChild.textContent=cover?"Change cover":"+ Add cover";
+  $("sThumb").replaceChildren(...scenes.map((f,i)=>thumb(f,"scene "+(i+1),()=>scenes=scenes.filter(x=>x!==f))));$("scCount").textContent=scenes.length?scenes.length+" of 10 added":"up to 10 pictures, smallest time first";$("sAdd").hidden=scenes.length>=10};
+const pics=l=>[...l].filter(f=>f.type.startsWith("image/"));
+$("sCover").onchange=e=>{const f=pics(e.target.files)[0];if(f)cover=f;e.target.value="";paint()};
+$("sScenes").onchange=e=>{const f=pics(e.target.files);if(scenes.length+f.length>10)toast("10 scenes max");scenes=[...scenes,...f].slice(0,10);e.target.value="";paint()};
+let msg="",files=[];const D=$("sendSheet");
+const copy=async()=>{try{await navigator.clipboard.writeText(msg);return true}catch(e){return false}};
 S.addEventListener("submit",async e=>{e.preventDefault();const l=$("sLink").value.trim(),n=$("sName").value.trim();
-  if(!isMega(l)){toast("Paste a full MEGA link (with the # key)");return}if(!n){toast("Type the athlete");return}
+  if(!n){toast("Type the player");return}if(!isMega(l)){toast("Paste a full MEGA link (with the # key)");return}
   const u=$("sUser").value.trim();
-  const msg="ShiftyLogoless pack: "+n+" ("+$("sSport").value+")\nMEGA: "+l+(u?"\nFrom: "+u:"")+"\n(through the app)";
-  try{await navigator.clipboard.writeText(msg)}catch(err){}
-  if(window.SOCIAL.instagram)window.open("https://ig.me/m/"+window.SOCIAL.instagram,"_blank","noopener");
-  S.reset();toast(window.SOCIAL.instagram?"Pack copied ✓ Paste it in the DM":"Pack copied ✓")});}
+  msg="ShiftyLogoless scp: "+n+" ("+$("sSport").value+")\nMEGA: "+l+"\nCover: "+(cover?"yes":"no")+"\nScenes: "+scenes.length+(u?"\nFrom: "+u:"")+"\n(sent from the site)";
+  const ext=f=>(f.name.match(/\.\w+$/)||[".jpg"])[0];
+  files=[...(cover?[new File([cover],"cover"+ext(cover),{type:cover.type})]:[]),...scenes.map((f,i)=>new File([f],"scene-"+(i+1)+ext(f),{type:f.type}))];
+  $("shMsg").textContent=msg;$("shPics").replaceChildren(...[cover,...scenes].filter(Boolean).map(f=>{const m=new Image();m.src=url(f);m.alt="";return m}));
+  const k=files.length;$("shPicStep").hidden=!k;$("shN").textContent=k+(k===1?" picture":" pictures");
+  let can=false;try{can=!!(k&&navigator.canShare&&navigator.canShare({files}))}catch(e){}$("shShare").hidden=!can;
+  D.hidden=false;$("shOpen").focus();const ok=await copy();$("shCopied").textContent=ok?"✓ Message copied":"Tap Copy first"});
+$("shCopy").onclick=async()=>{$("shCopied").textContent=await copy()?"✓ Message copied":"Hold the text to copy it"};
+$("shOpen").href="https://ig.me/m/"+window.SOCIAL.instagram;
+$("shShare").onclick=async()=>{try{await navigator.share({files})}catch(e){if(e&&e.name!=="AbortError")toast("Add them in the DM with the photo button")}};
+const shut=()=>D.hidden=true;$("shX").onclick=shut;D.addEventListener("click",e=>{if(e.target===D)shut()});addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+$("shDone").onclick=()=>{shut();S.reset();urls.forEach(u=>URL.revokeObjectURL(u));urls.clear();cover=null;scenes=[];paint();toast("Thanks! We'll check your scp")};}
 </script>
+<style>/* SEND_SCP */
+.pick{display:grid;gap:8px;font-size:14px;font-weight:600}.pick b small{color:var(--mute);font-weight:600;margin-left:4px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs:empty{display:none}
+.thumbs div{position:relative;width:92px;height:92px}.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:1.5px solid var(--line)}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:32px;height:32px;border:2px solid var(--bg);border-radius:50%;background:#e02947;color:#fff;font:800 13px/1 Inter,sans-serif;cursor:pointer}
+.req .addp{position:relative;display:grid;place-items:center;height:54px;border-radius:12px;border:2px dashed var(--acc);color:var(--acc);font-weight:800;font-size:15px;cursor:pointer}.req .addp[hidden]{display:none}
+.req .addp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}.addp:focus-within{outline:2px solid #fff;outline-offset:2px}
+#sendSheet{position:fixed;inset:0;z-index:70;display:grid;place-items:end center;background:#000b;padding:14px}#sendSheet[hidden],#sendSheet [hidden]{display:none!important}
+#sendSheet .ss{width:min(460px,100%);max-height:100%;overflow-y:auto;display:grid;gap:12px;padding:18px;border-radius:22px;border:1px solid var(--line);background:#0b1220;margin-bottom:env(safe-area-inset-bottom)}
+#sendSheet h4{margin:0;font:400 26px/1.05 Anton,sans-serif}#sendSheet p{margin:0;font-size:15px}#sendSheet p b{color:var(--acc)}
+#shMsg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:12px;background:#05080f;color:#c9d6f2;font:13px/1.45 Inter,sans-serif;user-select:all;-webkit-user-select:all}
+.shr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:#3ddc84}
+#sendSheet button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#ffffff0d;color:#fff;font:800 14px/1 Inter,sans-serif;cursor:pointer}
+#shOpen{display:grid;place-items:center;height:52px;border-radius:14px;color:#fff;font-weight:800;text-decoration:none;background:linear-gradient(90deg,#ff8a1f,#e1306c 50%,#9b3dff)}
+#shPicStep{display:grid;gap:8px}#shPics{display:flex;gap:6px;overflow-x:auto}#shPics img{flex:none;width:54px;height:54px;object-fit:cover;border-radius:8px}
+#sendSheet .shb{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sendSheet #shDone{background:var(--acc);border-color:var(--acc)}
+</style>
 <style>/* PARTS_V1 */
 .lenp{color:#3fccff!important;border-color:#3fccff55!important}
 #partSheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:#000a;padding:16px}
